@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install tva-cli
+      - run: pip install git+https://github.com/Aryanshaw/TVA.git
       - run: npm ci # install your project here, so that `typescript` is present
       - run: tva test
       - name: Check what this change adds

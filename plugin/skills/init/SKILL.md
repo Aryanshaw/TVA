@@ -13,7 +13,7 @@ it is reported and blocks nothing. Use `manual` only when no text or code shape
 shows the mistake.
 
 First check that `tva --help` works. If it does not, tell the user to run
-`pip install tva-cli` and stop.
+`pip install git+https://github.com/Aryanshaw/TVA.git` and stop.
 
 ## 1. Find the rules
 
