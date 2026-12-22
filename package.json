@@ -1,0 +1,6 @@
+{
+  "name": "tva-dev",
+  "private": true,
+  "description": "TypeScript is needed by the tests of the TypeScript adapter only",
+  "devDependencies": { "typescript": "~5.9.3" }
+}

@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "command -v tva >/dev/null 2>&1 && tva hook session-start || true"}]}
+    ],
+    "PostToolUse": [
+      {"matcher": "Edit|Write|MultiEdit", "hooks": [{"type": "command", "command": "command -v tva >/dev/null 2>&1 && tva hook post-tool-use || true"}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "command -v tva >/dev/null 2>&1 && tva hook stop || true"}]}
+    ]
+  }
+}

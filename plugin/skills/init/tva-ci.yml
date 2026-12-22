@@ -1,0 +1,33 @@
+name: tva
+
+on:
+  pull_request:
+  push:
+    branches: [main] # your default branch
+
+jobs:
+  tva:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tva compares with older commits
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install tva-cli
+      - run: npm ci # install your project here, so that `typescript` is present
+      - run: tva test
+      - name: Check what this change adds
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            tva lint --since "$BASE" --fail-on high --require-typescript --format github
+          else
+            echo "No earlier version to compare with: nothing is blocked."
+            tva lint --format github --require-typescript || [ $? -eq 1 ]
+          fi
