@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tva: your codebase rules, enforced on the change</title>
+<meta name="description" content="TVA turns your written codebase rules into checks that run at commit, at push, in CI, and while a coding agent works.">
+<link rel="canonical" href="https://aryanshaw.github.io/TVA/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aryanshaw.github.io/TVA/">
+<meta property="og:title" content="tva: your codebase rules, enforced on the change">
+<meta property="og:description" content="Your agent read them. Then it forgot.">
+<meta property="og:image" content="https://aryanshaw.github.io/TVA/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A2FD8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<noscript><style>.cap{opacity:1}.story{height:auto}.pin{position:static;height:auto}.cap{position:static;transform:none;width:auto;padding-block:24px}.play,.get{display:none}.tile .pop,.tile .bad{opacity:1}.tile .rl{stroke-dashoffset:0}#wm{background:linear-gradient(#1A2FD8,#7CC4FF 45%,#FFA9CF 65%,#0B1038 90%)}</style></noscript>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+<script src="main.js" defer></script>
+<script src="landscape.js" defer></script>
+<script type="module" src="scene.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1.500 1.500 0 0 1-1.500-1.500V4.500A1.500 1.500 0 0 1 4 3h9a1.500 1.500 0 0 1 1.500 1.500V5"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 6.500"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.700 4 20zM14.500 6l3.500 3.500"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M3 12h18"/></symbol>
+<symbol id="cut" viewBox="0 0 24 24"><circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8L20 17M8.300 16L20 7"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6.500A1.500 1.500 0 0 0 5 4.500v15A1.500 1.500 0 0 0 6.500 21h11a1.500 1.500 0 0 0 1.500-1.500V8zM14 3v5h5M10.500 12l-2 2.500 2 2.500M13.500 12l2 2.500-2 2.500"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3c3.500 4 6 7 6 10.500a6 6 0 0 1-12 0C6 10 8.500 7 12 3zM9 14a3 3 0 0 0 3 3"/></symbol>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M3 7.500A1.500 1.500 0 0 1 4.500 6H9l2 2.500h8.500A1.500 1.500 0 0 1 21 10v8a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 18z"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.300"/><rect x="3" y="16" width="6" height="5" rx="1.300"/><rect x="15" y="16" width="6" height="5" rx="1.300"/><path d="M12 8v4M6 16v-2.500A1.500 1.500 0 0 1 7.500 12h9a1.500 1.500 0 0 1 1.500 1.500V16"/></symbol>
+<symbol id="fn" viewBox="0 0 24 24"><path d="M8.500 4C5 4 7.500 10.500 4 12c3.500 1.500 1 8 4.500 8M15.500 4c3.500 0 1 6.500 4.500 8-3.500 1.500-1 8-4.500 8"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M4 5.500h16M4 10h16M4 14.500h10M4 19h7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 20V5M5.500 11L12 4.500 18.500 11"/></symbol>
+<symbol id="bug" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300v.1"/></symbol>
+<symbol id="law" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6.500a2.800 2.800 0 0 0 5 0zM19 7l-2.500 6.500a2.800 2.800 0 0 0 5 0z"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></symbol>
+</defs></svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="tag" id="tag" aria-hidden="true"></div>
+<header id="hd"><div class="in">
+  <a class="logo" href="#top">The <s>C</s>ode Variance Authority</a>
+  <nav aria-label="Page"><a href="#checks">Rules</a><a href="#limits">Fine print</a><a href="https://github.com/Aryanshaw/TVA"><svg class="i " aria-hidden="true"><use href="#gh"/></svg>GitHub</a></nav>
+</div></header>
+
+<main id="main">
+<div class="hero" id="top"><div class="in">
+  <h1>Your codebase rules, enforced on the change.</h1>
+  <p>Your agent read them. Then it forgot.</p>
+  <button class="get" data-copy aria-label="Copy the install command"><code>curl … TVA/install.sh | sh</code><span><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy</b></span></button>
+</div></div>
+
+<div class="story" id="story"><div class="pin"><div class="in">
+  <h2 class="cap">24 files changed.</h2>
+  <h2 class="cap">1 variant detected.</h2>
+  <h2 class="cap">Pruned.</h2>
+</div></div></div>
+
+<section class="play" id="play"><div class="in">
+  <div>
+    <h2>Yesterday's mess isn't yours.</h2>
+    <div class="stg" role="group" aria-label="Steps"><button><svg class="i " aria-hidden="true"><use href="#pen"/></svg>Write</button><button><svg class="i " aria-hidden="true"><use href="#scan"/></svg>Check</button><button><svg class="i " aria-hidden="true"><use href="#cut"/></svg>Prune</button></div>
+  </div>
+  <div class="ide">
+    <div class="win"><div class="bar"><svg class="i " aria-hidden="true"><use href="#file"/></svg><b>api/app/reports.py</b></div><div class="ed" id="ed"></div></div>
+    <div class="find" id="find" aria-live="polite"><b id="fn">1</b><strong id="ft"></strong></div>
+  </div>
+</div></section>
+
+<div class="lite" id="lite"><div class="in">
+  <section id="checks">
+    <h2>Your rules. Not ours.</h2>
+    <div class="tiles">
+      <div class="tile a g1"><h3><svg class="i " aria-hidden="true"><use href="#drop"/></svg>No hardcoded colors</h3><svg viewBox="0 0 460 250" role="img" aria-label="Two theme colors and one hardcoded color">
+        <g class="pop"><rect class="bx" x="20" y="20" width="126" height="170" rx="14"/><rect x="32" y="32" width="102" height="100" rx="8" fill="#1A2FD8"/><text class="t" x="34" y="167">--brand</text></g>
+        <g class="pop" style="--d:1"><rect class="bx" x="167" y="20" width="126" height="170" rx="14"/><rect x="179" y="32" width="102" height="100" rx="8" fill="#7CC4FF"/><text class="t" x="181" y="167">--sky</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="314" y="20" width="126" height="170" rx="14"/><rect x="326" y="32" width="102" height="100" rx="8" fill="#3A86C8"/></g>
+        <g class="bad"><rect class="rx" x="314" y="140" width="126" height="50" rx="12"/><text class="wt" x="337" y="171">#3A86C8</text></g></svg></div>
+      <div class="tile b g2"><h3><svg class="i " aria-hidden="true"><use href="#fold"/></svg>Every tool in its folder</h3><svg viewBox="0 0 400 250" role="img" aria-label="A file outside its folder">
+        <path class="ln" d="M50 50V214H92M50 102H92M118 124V158H150"/>
+        <g class="pop"><rect class="bx" x="24" y="10" width="120" height="44" rx="10"/><text class="t" x="42" y="38">tools/</text></g>
+        <g class="pop" style="--d:1"><rect class="bx" x="90" y="78" width="180" height="44" rx="10"/><text class="t" x="108" y="106">researcher/</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="150" y="136" width="160" height="44" rx="10"/><text class="t" x="168" y="164">search.py</text></g>
+        <g class="bad"><rect class="rx" x="90" y="194" width="180" height="44" rx="10"/><text class="wt" x="108" y="222">helpers.py</text></g></svg></div>
+      <div class="tile b g3"><h3><svg class="i " aria-hidden="true"><use href="#lock"/></svg>Public files only</h3><svg viewBox="0 0 400 250" role="img" aria-label="An import of another feature's internal file">
+        <path class="ln pop" style="--d:3" d="M158 112C210 112 196 50 236 50M226 42l11 8-11 8"/>
+        <path class="rl" pathLength="1" d="M158 134C210 134 196 200 238 200"/>
+        <g class="pop"><rect class="bx" x="10" y="98" width="150" height="50" rx="12"/><text class="t" x="28" y="129">invoice.ts</text></g>
+        <g class="pop" style="--d:1"><rect class="bx" x="238" y="26" width="152" height="50" rx="12"/><text class="t" x="258" y="57">index.ts</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="238" y="174" width="152" height="50" rx="12"/><text class="t" x="252" y="205">internal.ts</text></g>
+        <g class="bad"><rect class="rx" x="238" y="174" width="152" height="50" rx="12"/><text class="wt" x="252" y="205">internal.ts</text></g></svg></div>
+      <div class="tile a g4"><h3><svg class="i " aria-hidden="true"><use href="#tree"/></svg>Agents inherit the validator</h3><svg viewBox="0 0 460 250" role="img" aria-label="An agent class with no parent">
+        <path class="ln" d="M230 66V122M80 166V122H230V166"/>
+        <g class="pop"><rect class="bx" x="150" y="18" width="160" height="50" rx="12"/><text class="t" x="179" y="49">Validator</text></g>
+        <g class="pop" style="--d:1"><rect class="bx" x="14" y="166" width="132" height="50" rx="12"/><text class="t" x="29" y="197">PlanAgent</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="164" y="166" width="132" height="50" rx="12"/><text class="t" x="185" y="197">DocAgent</text></g>
+        <g class="bad"><path d="M380 166V122H262" fill="none" stroke="#E0182D" stroke-width="4" stroke-dasharray="5 9"/><rect class="rx" x="314" y="166" width="132" height="50" rx="12"/><text class="wt" x="329" y="197">ChatAgent</text></g></svg></div>
+      <div class="tile a g5"><h3><svg class="i " aria-hidden="true"><use href="#fn"/></svg>No commit() outside try</h3><svg viewBox="0 0 460 250" role="img" aria-label="A commit call outside try">
+        <g class="pop"><rect class="bx" x="20" y="10" width="420" height="102" rx="14"/><text x="44" y="50" fill="#8A2FC4">try:</text><text class="t" x="90" y="84">session.commit()</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="20" y="130" width="420" height="104" rx="14"/><text class="t" x="44" y="168"><tspan fill="#8A2FC4">def</tspan> save(order):</text></g>
+        <g class="bad"><rect class="rx" x="34" y="182" width="392" height="42" rx="9"/><text class="wt" x="90" y="210">session.commit()</text></g></svg></div>
+      <div class="tile b g6"><h3><svg class="i " aria-hidden="true"><use href="#doc"/></svg>Docstrings, everywhere</h3><svg viewBox="0 0 400 250" role="img" aria-label="A function without a docstring">
+        <g class="pop"><rect class="bx" x="20" y="10" width="360" height="102" rx="14"/><text class="t" x="44" y="50"><tspan fill="#8A2FC4">def</tspan> total(orders):</text><text x="80" y="84" fill="#A34A12">"""Sum of orders."""</text></g>
+        <g class="pop" style="--d:2"><rect class="bx" x="20" y="130" width="360" height="104" rx="14"/><text class="t" x="44" y="168"><tspan fill="#8A2FC4">def</tspan> refund(order):</text></g>
+        <g class="bad"><rect class="rx" x="34" y="182" width="332" height="42" rx="9"/><text class="wt" x="80" y="210">missing</text></g></svg></div>
+    </div>
+  </section>
+
+  <section class="sp">
+    <h2>Prose in. Checks out.</h2>
+    <p class="cmd"><code>/tva:init</code></p>
+    <div class="comp">
+      <div class="doc g1"><p>All database access goes in crud.py.</p><p>A feature imports only the public file of another.</p><p>Use plain words in error messages.</p></div>
+      <svg class="wire" viewBox="0 0 150 300" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 72C75 72 75 62 150 62"/><path vector-effect="non-scaling-stroke" d="M0 150H150"/><path vector-effect="non-scaling-stroke" d="M0 228C75 228 75 238 150 238"/></svg>
+      <div class="js"><div><span class="fn">"kind"</span>: <span class="st">"forbid_pattern"</span>
+<span class="fn">"title"</span>: <span class="st">"Database queries outside crud.py"</span></div><div><span class="fn">"kind"</span>: <span class="st">"forbid_import"</span>
+<span class="fn">"title"</span>: <span class="st">"Imports of internal files"</span></div><div><span class="fn">"kind"</span>: <span class="st">"manual"</span>
+<span class="fn">"why"</span>: <span class="st">"judgment"</span></div></div>
+    </div>
+  </section>
+
+  <section class="sp">
+    <h2>Nobody gets to forget.</h2>
+    <div class="road">
+      <div class="nd" style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4zM9 10h.01M15 10h.01"/></svg><span>Edit</span></div>
+      <div class="nd" style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M1 12h6.5M16.5 12H23"/></svg><span>Commit</span></div>
+      <div class="nd" style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg><span>Push</span></div>
+      <div class="nd" style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 3-4M12 6h9M3 13l2 2 3-4M12 13h9M4 20h4M12 20h9"/></svg><span>CI</span></div>
+    </div>
+  </section>
+
+  <section class="sp lim" id="limits">
+    <h2>The fine print.</h2>
+    <ul><li><svg class="i " aria-hidden="true"><use href="#lock"/></svg><span>An agent can still edit <code>rules.json</code>, add <code>tva-ignore</code>, or pass <code>--no-verify</code>.</span></li><li><svg class="i " aria-hidden="true"><use href="#scan"/></svg><span>Checks shape, not quality.</span></li><li><svg class="i " aria-hidden="true"><use href="#file"/></svg><span>Parses Python, TypeScript and JavaScript.</span></li><li><svg class="i " aria-hidden="true"><use href="#gauge"/></svg><span>Accuracy on your repo: not measured yet.</span></li></ul>
+  </section>
+</div></div>
+
+<section class="end" id="end"><div class="in">
+  <h2>Keep the timeline sacred.</h2>
+  <p>Python 3.9+. Zero dependencies.</p>
+  <button class="get" data-copy aria-label="Copy the install command"><code>curl … TVA/install.sh | sh</code><span><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy</b></span></button>
+</div></section>
+</main>
+<footer id="ft"><canvas id="wm" role="img" aria-label="tva, rising between mountains above a lake"></canvas><div class="in"><nav aria-label="Footer"><a href="https://github.com/Aryanshaw/TVA"><svg class="i " aria-hidden="true"><use href="#gh"/></svg>GitHub<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Aryanshaw/TVA#readme"><svg class="i " aria-hidden="true"><use href="#file"/></svg>Docs<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Aryanshaw/TVA/issues"><svg class="i " aria-hidden="true"><use href="#bug"/></svg>Issues<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="brand.html"><svg class="i" aria-hidden="true"><use href="#drop"/></svg>Brand</a><a href="https://github.com/Aryanshaw/TVA/blob/main/LICENSE"><svg class="i " aria-hidden="true"><use href="#law"/></svg>MIT license<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a></nav><a class="top" href="#top" aria-label="Back to top"><svg class="i " aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+</body>
+</html>
