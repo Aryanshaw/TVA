@@ -80,7 +80,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
     dragon(u,q,t,true)}
   function draw(t){const d=Math.min(devicePixelRatio||1,1.5),w=cv.clientWidth*d|0,hh=cv.clientHeight*d|0;if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh}
     gl.viewport(0,0,w,hh);mx+=(tx-mx)*.06;my+=(ty-my)*.12;const A=w/hh,tw=Math.min(A*(A<1?.84:.60),.36*ratio),th=tw/ratio;
-    gl.uniform2f(u.R,w,hh);gl.uniform2f(u.M,mx,my);gl.uniform1f(u.T,t);gl.uniform1f(u.B,(A<1?158:88)/cv.clientHeight);gl.uniform1f(u.K,A<1?.76:.84);gl.uniform1f(u.P,still?0:1);gl.uniform4f(u.W,(A-tw)/2,.37+.035,tw,th);
+    gl.uniform2f(u.R,w,hh);gl.uniform2f(u.M,mx,my);gl.uniform1f(u.T,t);gl.uniform1f(u.B,(A<1?112:88)/cv.clientHeight);gl.uniform1f(u.K,A<1?.76:.84);gl.uniform1f(u.P,still?0:1);gl.uniform4f(u.W,(A-tw)/2,.37+.035,tw,th);
     fly(t-t0,A,(A-tw)/2,.405,tw,th);gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sky);gl.drawArrays(gl.TRIANGLES,0,3)}
   document.fonts.load('600 800px "Inter Tight"').finally(()=>{name();draw(20);if(still){addEventListener('resize',()=>draw(20));return}
     let first=true;new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&first){first=false;t0=20+performance.now()/1000}},{threshold:.35}).observe(cv);new IntersectionObserver(e=>on=e[0].isIntersecting).observe(cv);addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();tx=(e.clientX-b.left)/b.width*2-1;ty=1-(e.clientY-b.top)/b.height},{passive:true});
