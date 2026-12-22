@@ -1,0 +1,12 @@
+{
+  "name": "tva",
+  "owner": {"name": "Aryanshaw"},
+  "description": "Your codebase rules, enforced on the change.",
+  "plugins": [
+    {
+      "name": "tva",
+      "source": "./plugin",
+      "description": "Compile your rules document into checks that run at commit, at push, in CI and while the agent works."
+    }
+  ]
+}

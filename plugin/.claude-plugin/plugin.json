@@ -1,6 +1,6 @@
 {
   "name": "tva",
   "version": "0.1.0",
-  "description": "Your codebase rules, enforced on the agent. Needs the tva command (pip install git+https://github.com/Aryanshaw/TVA.git).",
+  "description": "Your codebase rules, enforced on the agent. Needs the tva command (install: https://github.com/Aryanshaw/TVA#install).",
   "license": "MIT"
 }

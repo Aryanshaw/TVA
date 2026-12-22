@@ -15,8 +15,12 @@ rules and reads yours.
 ## Install
 
 ```bash
-pip install .          # from this repository; the package is tva-cli, the command is tva
+curl -fsSL https://raw.githubusercontent.com/Aryanshaw/TVA/main/install.sh | sh
 ```
+
+This installs the `tva` command with `uv` or `pipx`, and the Claude Code plugin if
+`claude` is on your machine. Then run `/tva:init` in your project. To install the
+command only, from a copy of this repository: `pip install .`
 
 Python 3.9 or later, no dependencies. Import, class, call, and doc rules for
 TypeScript also need `node` and the project's `typescript` package.
