@@ -15,6 +15,7 @@ code,.m{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none}
 main,footer{position:relative;z-index:1}main{overflow-x:clip}
 .in{max-width:1480px;margin-inline:auto;padding-inline:var(--p)}
 h1,h2{font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+h1 mark{background:linear-gradient(var(--red),var(--red)) 0 62%/100% 78% no-repeat;color:#fff;padding:0 .08em;margin:0 -.02em}
 h2{font-size:clamp(2.2rem,4.7vw,4.6rem);line-height:1}
 
 header{position:fixed;inset:0 0 auto;z-index:10;transition:color .35s,background .35s,opacity .3s,visibility .3s}

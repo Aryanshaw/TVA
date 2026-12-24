@@ -20,13 +20,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<!-- Bump ?v= when style.css or main.js changes: browsers cache them for 10 minutes. -->
-<link rel="stylesheet" href="style.css?v=2">
+<!-- Bump ?v= when style.css, main.js or scene.js changes: browsers cache them for 10 minutes. -->
+<link rel="stylesheet" href="style.css?v=3">
 <noscript><style>.cap{opacity:1}.story{height:auto}.pin{position:static;height:auto}.cap{position:static;transform:none;width:auto;padding-block:24px}.play,.get,.ask{display:none}.tile .pop,.tile .bad{opacity:1}.tile .rl{stroke-dashoffset:0}#wm{background:linear-gradient(#1A2FD8,#7CC4FF 45%,#FFA9CF 65%,#0B1038 90%)}</style></noscript>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 <script src="main.js?v=2" defer></script>
 <script src="landscape.js" defer></script>
-<script type="module" src="scene.js"></script>
+<script type="module" src="scene.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
 
 <main id="main">
 <div class="hero" id="top"><div class="in">
-  <h1>Your codebase rules, enforced on the change.</h1>
+  <h1>Your codebase rules, <mark>enforced</mark> on the change.</h1>
   <p>Your agent read them. Then it forgot.</p>
   <button class="get" data-copy aria-label="Copy the install command"><code>curl … TVA/install.sh | sh</code><span><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy</b></span></button>
   <button class="ask" data-copy="prompt"><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy setup prompt</b></button>

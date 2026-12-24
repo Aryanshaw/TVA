@@ -16,7 +16,8 @@ void main(){vec2 p=u;
  vec3 c1=vec3(.085,.16,.80),c2=vec3(.22,.42,1.),c3=vec3(.47,.76,1.),c4=vec3(1.,.64,.80),c5=vec3(1.,.82,.64);
  vec3 o=mix(c1,c2,smoothstep(0.,.32,k));o=mix(o,c3,smoothstep(.22,.55,k));o=mix(o,c4,smoothstep(.45,.80,k));o=mix(o,c5,smoothstep(.74,1.,k));
  o+=(c-.5)*.09*smoothstep(.1,.5,k)-.035*a*(1.-k);
- o+=(h(u*913.+t)-.5)*.022;gl_FragColor=vec4(o,1.);}`}));
+ vec2 q=gl_FragCoord.xy/3.,g=q-vec2(t*14.,sin(q.x*.04-t)*4.);
+ o+=(n(g)-.5)*.08*(1.+.6*sin(q.x*.025+q.y*.012-t*1.4));gl_FragColor=vec4(o,1.);}`}));
 bg.frustumCulled=false;bg.renderOrder=-1;sc.add(bg);
 
 sc.add(new T.HemisphereLight(0xffffff,0xa9b6ff,2));
