@@ -1,5 +1,14 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-$$('[data-copy]').forEach(b=>b.onclick=async()=>{const s=b.querySelector('span'),set=(i,t)=>{s.querySelector('use').setAttribute('href','#'+i);s.querySelector('b').textContent=t};try{await navigator.clipboard.writeText('curl -fsSL https://raw.githubusercontent.com/Aryanshaw/TVA/main/install.sh | sh');set('ok','Copied')}catch{set('copy','Failed')}setTimeout(()=>set('copy','Copy'),1500)});
+const REPO='https://raw.githubusercontent.com/Aryanshaw/TVA/main';
+const INSTALL=`curl -fsSL ${REPO}/install.sh | sh`;
+const PROMPT=`Set up TVA in this repository so our codebase rules are checked.
+
+1. If \`tva --help\` fails, install it:
+   ${INSTALL}
+2. Download ${REPO}/plugin/skills/init/SKILL.md with curl, read all of it, and follow it here. Files it mentions are in the same folder as that URL.
+3. If you are not Claude Code, put the rules pointer line in AGENTS.md.`;
+$$('[data-copy]').forEach(b=>{const icon=b.querySelector('use'),name=b.querySelector('b'),label=name.textContent,set=(i,t)=>{icon.setAttribute('href','#'+i);name.textContent=t};
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy==='prompt'?PROMPT:INSTALL);set('ok','Copied')}catch{set('copy','Failed')}setTimeout(()=>set('copy',label),1500)}});
 
 /* ---------- editor ---------- */
 const K=s=>s.replace(/\b(from|import|async|def|return|await)\b/g,'<span class="kw">$1</span>').replace(/\b(refunds|execute|list_refunds)(?=\()/g,'<span class="fn">$1</span>');

@@ -124,6 +124,7 @@ h1{font-size:clamp(2.9rem,6vw,6.2rem);line-height:.95}
 @media(max-width:900px){.end{align-items:flex-start;padding-top:110px}.end h2{max-width:none}}
 header nav a{display:inline-flex;align-items:center;gap:8px}
 .get span{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:104px}.get span b{font-weight:600}
+.ask{display:flex;width:max-content;align-items:center;gap:8px;margin-top:12px;padding:9px 14px;border:1.5px solid #ffffff8c;border-radius:10px;background:#0b103859;font-size:15px;transition:background .25s}.ask b{font-weight:600}.ask:hover{background:#0b103899}
 .stg button{display:flex;align-items:center;gap:14px;font-size:26px}
 .bar .i{color:var(--blue);width:20px;height:20px;margin-right:-4px}
 .tile h3{display:flex;align-items:center;gap:14px;padding:28px 28px 0;font-weight:600;letter-spacing:-.035em;font-size:clamp(23px,2.05vw,29px);line-height:1.1}

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.cap{opacity:1}.story{height:auto}.pin{position:static;height:auto}.cap{position:static;transform:none;width:auto;padding-block:24px}.play,.get{display:none}.tile .pop,.tile .bad{opacity:1}.tile .rl{stroke-dashoffset:0}#wm{background:linear-gradient(#1A2FD8,#7CC4FF 45%,#FFA9CF 65%,#0B1038 90%)}</style></noscript>
+<noscript><style>.cap{opacity:1}.story{height:auto}.pin{position:static;height:auto}.cap{position:static;transform:none;width:auto;padding-block:24px}.play,.get,.ask{display:none}.tile .pop,.tile .bad{opacity:1}.tile .rl{stroke-dashoffset:0}#wm{background:linear-gradient(#1A2FD8,#7CC4FF 45%,#FFA9CF 65%,#0B1038 90%)}</style></noscript>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 <script src="main.js" defer></script>
 <script src="landscape.js" defer></script>
@@ -61,6 +61,7 @@
   <h1>Your codebase rules, enforced on the change.</h1>
   <p>Your agent read them. Then it forgot.</p>
   <button class="get" data-copy aria-label="Copy the install command"><code>curl … TVA/install.sh | sh</code><span><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy</b></span></button>
+  <button class="ask" data-copy="prompt"><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy setup prompt</b></button>
 </div></div>
 
 <div class="story" id="story"><div class="pin"><div class="in">
@@ -152,6 +153,7 @@
   <h2>Keep the timeline sacred.</h2>
   <p>Python 3.9+. Zero dependencies.</p>
   <button class="get" data-copy aria-label="Copy the install command"><code>curl … TVA/install.sh | sh</code><span><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy</b></span></button>
+  <button class="ask" data-copy="prompt"><svg class="i " aria-hidden="true"><use href="#copy"/></svg><b>Copy setup prompt</b></button>
 </div></section>
 </main>
 <footer id="ft"><canvas id="wm" role="img" aria-label="tva, rising between mountains above a lake"></canvas><div class="in"><nav aria-label="Footer"><a href="https://github.com/Aryanshaw/TVA"><svg class="i " aria-hidden="true"><use href="#gh"/></svg>GitHub<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Aryanshaw/TVA#readme"><svg class="i " aria-hidden="true"><use href="#file"/></svg>Docs<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Aryanshaw/TVA/issues"><svg class="i " aria-hidden="true"><use href="#bug"/></svg>Issues<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/Aryanshaw/TVA/blob/main/LICENSE"><svg class="i " aria-hidden="true"><use href="#law"/></svg>MIT license<svg class="i o" aria-hidden="true"><use href="#out"/></svg></a></nav><a class="top" href="#top" aria-label="Back to top"><svg class="i " aria-hidden="true"><use href="#up"/></svg></a></div></footer>
