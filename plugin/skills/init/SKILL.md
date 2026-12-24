@@ -22,6 +22,10 @@ Use the document the user names. Otherwise look for `CODEBASE_RULES.md`,
 configuration and any test that enforces a rule: they often name the exact list
 that the prose leaves vague.
 
+**If none of them states codebase rules, draft `CODEBASE_RULES.md` first.** Follow
+[rules-template.md](rules-template.md), in the folder of this skill, then compile
+the file that the user confirmed.
+
 Skip a rule that the compiler or the linter already fails on, and say which tool
 covers it.
 
@@ -172,9 +176,20 @@ accuracy.
 - Every question from step 5.
 - What each split rule does not cover.
 
-## 3. Set up the hooks and CI
+## 3. Set up the agent pointer, hooks and CI
 
 Ask the user before you write these files.
+
+**Agent pointer.** TVA tells an agent about a rule only after the agent breaks it.
+So that agents follow the rules from the start, add this line to the project's
+`CLAUDE.md` and `AGENTS.md`, whichever exist (create `CLAUDE.md` if neither does),
+with the path of the rules document:
+
+```markdown
+Before you write or change code, read `CODEBASE_RULES.md` and follow it.
+```
+
+A file that is the rules document, or already points to it, needs no line.
 
 **Git hooks.** Find the hook folder with `git rev-parse --git-path hooks` (it
 respects `core.hooksPath`). Make each file executable. If a hook exists, add to it

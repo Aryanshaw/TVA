@@ -44,7 +44,8 @@ src/a.py:2:1: high Database queries outside crud.py [B2]
 Exit `0`: nothing to block. `1`: blocked. `2`: TVA could not check, and says why.
 
 The rules live in `.tva/rules.json`. In Claude Code, the plugin in [`plugin/`](plugin)
-adds `/tva:init` (compile your rules document, set up git hooks and CI),
+adds `/tva:init` (compile your rules document, or draft one from your code, point
+your agents to it, set up git hooks and CI),
 `/tva:audit`, `/tva:fix`, and hooks that warn the agent while it edits.
 
 ## What it checks
